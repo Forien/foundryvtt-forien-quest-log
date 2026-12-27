@@ -19,8 +19,7 @@
   "version": "0.9.0",
   "compatibility": {
     "minimum": "13",
-    "verified": "13",
-    "maximum": "13"
+    "verified": "14.369"
   },
   "esmodules": [
     "./src/init.js"

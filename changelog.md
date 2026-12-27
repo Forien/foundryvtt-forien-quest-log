@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 0.9.1
+- Compatibility with Foundry v14 ([#158](https://github.com/Forien/foundryvtt-forien-quest-log/issues/158), [#161](https://github.com/Forien/foundryvtt-forien-quest-log/issues/161))
+  - Fixed reward and splash images giving an error when clicked while their popup is open
+  - Fixed missing objective icons in the Quest Tracker
+  - Fixed a false error when opening a quest giver whose sheet is already open
+- Fixed the Quest Tracker not moving or closing when another module replaces Foundry's `Draggable`
+- Fixed the Quest Tracker jumping to the top of the screen when placed next to the hotbar
+- Fixed a console error for players who can't see any quests ([#160](https://github.com/Forien/foundryvtt-forien-quest-log/pull/160)) by Xombit
+- Updated Swedish translation ([#149](https://github.com/Forien/foundryvtt-forien-quest-log/pull/149)) by bittin
+
 ## Release 0.9.0
 - Compatibility with Foundry v13
   - This does not include migration to ApplicationV2 as that will take longer and 
