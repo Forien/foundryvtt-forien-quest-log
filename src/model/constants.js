@@ -1,12 +1,13 @@
 /**
- * Defines the main FQL constants for module name and the DB flag.
+ * Defines the main FQL constants for module name, the DB flag and the quest folder flag.
  *
- * @type {{folderState: string, flagDB: string, moduleName: string, moduleLabel: string, primaryState: string}}
+ * @type {{folderState: string, flagDB: string, flagQuestFolder: string, moduleName: string, moduleLabel: string, primaryState: string}}
  */
 const constants = {
    moduleName: 'forien-quest-log',
    moduleLabel: `Forien's Quest Log`,
-   flagDB: 'json'
+   flagDB: 'json',
+   flagQuestFolder: 'questFolder'
 };
 
 /**

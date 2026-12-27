@@ -226,14 +226,17 @@ export class Utils
    }
 
    /**
-    * Returns the quest folder or initializes and returns the quest folder if it doesn't exist and `create` is true.
+    * Returns the quest folder. It is found by flag first, then by name for worlds where the flag isn't set yet.
     *
-    * @returns {Folder} The quest folder.
+    * @returns {Folder|undefined} The quest folder.
     * @see https://foundryvtt.com/api/classes/client.Folder.html
     */
    static getQuestFolder()
    {
-      return game.journal.folders.find((f) => f.name === this.#questDirName);
+      const folders = game.journal.folders;
+
+      return folders.find((f) => f.getFlag(constants.moduleName, constants.flagQuestFolder)) ??
+       folders.find((f) => f.name === this.#questDirName);
    }
 
    /**
@@ -273,22 +276,37 @@ export class Utils
    }
 
    /**
-    * Returns the quest folder or initializes and returns the quest folder if it doesn't exist and `create` is true.
+    * Returns the quest folder. For GMs the folder is created if it doesn't exist and flagged if the flag isn't set yet.
     *
-    * @returns {Promise<Folder>} The quest folder.
+    * @returns {Promise<Folder|undefined>} The quest folder.
     * @see https://foundryvtt.com/api/classes/client.Folder.html
     */
    static async initializeQuestFolder()
    {
-      const folder = game.journal.folders.find((f) => f.name === this.#questDirName);
-      if (folder !== void 0) { return folder; }
+      const folder = this.getQuestFolder();
 
       if (game.user.isGM)
       {
-         await Folder.create({ name: this.#questDirName, type: 'JournalEntry', parent: null });
+         if (!folder)
+         {
+            await Folder.create({
+               name: this.#questDirName,
+               type: 'JournalEntry',
+               parent: null,
+               flags: {
+                  [constants.moduleName]: {
+                     [constants.flagQuestFolder]: true
+                  }
+               }
+            });
+         }
+         else if (!folder.getFlag(constants.moduleName, constants.flagQuestFolder))
+         {
+            await folder.setFlag(constants.moduleName, constants.flagQuestFolder, true);
+         }
       }
 
-      return game.journal.folders.find((f) => f.name === this.#questDirName);
+      return this.getQuestFolder();
    }
 
    /**
