@@ -352,7 +352,7 @@ export class FoundryUIManager
          const trackerBottom = tracker.position.top + tracker.position.height;
          if (boundaries.bottom >= 0 && trackerBottom > boundaries.bottom - FoundryUIManager.#bufferSpaceY)
          {
-            position.top = boundaries.top - tracker.position.height - FoundryUIManager.#bufferSpaceY;
+            position.top = boundaries.bottom - tracker.position.height - FoundryUIManager.#bufferSpaceY;
 
             if (position.top < 0) { position.top = 0; }
          }

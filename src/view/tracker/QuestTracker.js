@@ -278,7 +278,7 @@ export class QuestTracker extends foundry.appv1.api.Application
 
       // Make the window draggable
       const header = html.find('header');
-      new Draggable(this, html, header[0], this.options.resizable);
+      new foundry.applications.ux.Draggable.implementation(this, html, header[0], this.options.resizable);
 
       header[0].addEventListener('pointerdown', async (event) =>
        HandlerTracker.headerPointerDown(event, header[0], this));

@@ -482,7 +482,7 @@ export class FQLHooks
          button.innerText = game.i18n.localize('ForienQuestLog.QuestLog.Title');
 
          let footer = html.querySelector('.directory-footer');
-         if (footer.length === 0)
+         if (!footer)
          {
             footer = document.createElement("footer");
             footer.classList.add("directory-footer");
@@ -499,7 +499,7 @@ export class FQLHooks
          if (folder !== void 0)
          {
             const element = html.querySelector(`.folder[data-folder-id="${folder.id}"]`);
-            if (element !== void 0)
+            if (element)
             {
                element.remove();
             }

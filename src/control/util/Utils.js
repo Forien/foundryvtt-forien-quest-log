@@ -392,7 +392,7 @@ export class Utils
          {
             if (document.sheet.rendered)
             {
-               document.sheet.bringToTop();
+               document.sheet.bringToFront();
                return null;
             }
             else

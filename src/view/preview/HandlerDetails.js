@@ -692,22 +692,22 @@ export class HandlerDetails
 
       if (reward && (questPreview.canEdit || !reward.locked))
       {
-         if (questPreview._rewardImagePopup !== void 0 && questPreview._rewardImagePopup.rendered)
+         const img = reward.data?.img;
+         if (!img?.length) { return; }
+
+         const popup = questPreview._rewardImagePopup;
+
+         if (popup?.rendered && popup.options.src === img)
          {
-            if (reward.data?.img?.length)
-            {
-               questPreview._rewardImagePopup.object = reward.data.img;
-               questPreview._rewardImagePopup.render(true);
-               questPreview._rewardImagePopup.bringToTop();
-            }
+            popup.bringToFront();
          }
          else
          {
-            if (reward.data?.img?.length)
-            {
-               questPreview._rewardImagePopup = new ImagePopout(reward.data.img, { shareable: true });
-               questPreview._rewardImagePopup.render(true);
-            }
+            // The image of an open popup can not be changed, so replace the popup.
+            if (popup?.rendered) { popup.close(); }
+
+            questPreview._rewardImagePopup = new ImagePopout(img, { shareable: true });
+            questPreview._rewardImagePopup.render(true);
          }
       }
    }
@@ -800,7 +800,7 @@ export class HandlerDetails
    {
       if (questPreview._splashImagePopup !== void 0 && questPreview._splashImagePopup.rendered)
       {
-         questPreview._splashImagePopup.bringToTop();
+         questPreview._splashImagePopup.bringToFront();
       }
       else
       {
